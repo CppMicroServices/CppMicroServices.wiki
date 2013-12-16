@@ -9,7 +9,10 @@ This page lists the changes in the CppMicroServices 2.0.0 library.
  - Removed the base class requirement for service objects.
  - Improved compile time type checking when working with the service registry.
  - Added a new service factory class for creating multiple service instances based on [RFC 195 Service Scopes](http://www.osgi.org/Download/File?url=/download/osgi-early-draft-2013-03.pdf).
+ - Added [ModuleFindHook](http://cppmicroservices.org/doc_latest/structModuleFindHook.html) and [ModuleEventHook](http://cppmicroservices.org/doc_latest/structModuleEventHook.html) classes.
+ - Added [Service Hooks](http://cppmicroservices.org/doc_latest/MicroServices_ServiceHooks.html) support.
  - Added the utility class [us::LDAPProp](http://cppmicroservices.org/doc_latest/classLDAPProp.html) for creating LDAP filter strings fluently.
+ - Added support for getting file locations for writing persistent data via [us::ModuleContext::GetDataFile(const std::string&)](http://cppmicroservices.org/doc_latest/classModuleContext.html#a3a90d104a1334b8fe644671b476bd9ce).
 
 ## Changes in C++ classes
 
@@ -22,6 +25,7 @@ This page lists the changes in the CppMicroServices 2.0.0 library.
    `us::ServiceTracker<A> tracker(context)`
  - Many methods returning or expecting a `std::list` to return a list of objects now return a `std::vector` instead.
  - The [objectClass](http://cppmicroservices.org/doc_latest/namespaceServiceConstants.html#a0e099b4cc3cf6e80301486024950b262) service property now expects a `std::vector<std::string>` instead of a `std::list<std::string>`.
+ - The [GetModules](http://cppmicroservices.org/doc_latest/classModuleRegistry.html#a866b423bc00b20d1534b8f9a5a4f8edc) and [GetLoadedModules](http://cppmicroservices.org/doc_latest/classModuleRegistry.html#a6621afe88517e51be6307cf091ac3211) methods of the [us::ModuleRegistry](http://cppmicroservices.org/doc_latest/classModuleRegistry.html) class now return a `std::vector` instead of taking a reference as an argument.
 
 ## Removed functionality
 
