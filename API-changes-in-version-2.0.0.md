@@ -26,6 +26,7 @@ This page lists the changes in the CppMicroServices 2.0.0 library.
  - Many methods returning or expecting a `std::list` to return a list of objects now return a `std::vector` instead.
  - The [objectClass](http://cppmicroservices.org/doc_latest/namespaceServiceConstants.html#a0e099b4cc3cf6e80301486024950b262) service property now expects a `std::vector<std::string>` instead of a `std::list<std::string>`.
  - The [GetModules](http://cppmicroservices.org/doc_latest/classModuleRegistry.html#a866b423bc00b20d1534b8f9a5a4f8edc) and [GetLoadedModules](http://cppmicroservices.org/doc_latest/classModuleRegistry.html#a6621afe88517e51be6307cf091ac3211) methods of the [us::ModuleRegistry](http://cppmicroservices.org/doc_latest/classModuleRegistry.html) class now return a `std::vector` instead of taking a reference as an argument.
+ - Typedefs ending with a *T* have been removed to end with *Type* instead. E.g. `TrackedT` was renamed to `TrackedType`.
 
 ## Removed functionality
 
