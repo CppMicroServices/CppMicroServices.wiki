@@ -30,4 +30,4 @@ This page lists the changes in the CppMicroServices 2.0.0 library.
 
 ## Removed functionality
 
-The free method std::ostream& operator<<(std::ostream& os, const us::Any& any) was removed because implicit type conversions to us::Any could lead to complications. Use us::Any::ToString() directly instead.
+The free method `std::ostream& operator<<(std::ostream& os, const us::Any& any)` was removed because implicit type conversions to `us::Any` could lead to complications. Use `us::Any::ToString()` directly instead.
