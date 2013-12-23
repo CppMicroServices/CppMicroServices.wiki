@@ -1,7 +1,3 @@
-***
-_Work in progress_
-***
-
 This page lists the changes in the CppMicroServices 2.0.0 library.
 
 ## New features
