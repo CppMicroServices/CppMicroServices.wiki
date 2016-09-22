@@ -20,6 +20,11 @@ This page lists the changes in the CppMicroServices 3.0.0 library.
  - The `LDAPFilter` class can now match filter strings against bundle manifest headers
  - ...
 
+## Breaking Changes
+
+Manifest files are now required for each bundle. This may change again in a follow-up release, making manifest
+files optional for simple bundles.
+
 ## Changes in C++ classes
 
 The term *module* was replaced with *bundle* to better align with OSGi terminology. This affects file names, class names, and function names.
