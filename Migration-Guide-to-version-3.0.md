@@ -5,6 +5,22 @@ This list is work in progress and does not describe the final contents of the Cp
 ***
 This page lists the changes in the CppMicroServices 3.0.0 library.
 
+## Terminology and Conceptual Changes
+
+### Module => Bundle
+
+The term *module* was replaced with *bundle* to better align with OSGi terminology. This affects file names, class names, and function names.
+
+| 2.x | 3.0 |
+|-----|-----|
+| Module         | Bundle   |
+| ModuleContext | BundleContext   |
+
+
+### Statically linked bundles
+
+...
+
 ## New features
 
 ### Project organization and infrastructure
@@ -18,16 +34,19 @@ This page lists the changes in the CppMicroServices 3.0.0 library.
  - Extended bundle lifecycle
  - Automatic memory management of services via shared pointers
  - The `LDAPFilter` class can now match filter strings against bundle manifest headers
+ - `Bundle` and `BundleContext` are returned to clients as value types
  - ...
 
 ## Breaking Changes
 
+### Mandatory manifest file
+
 Manifest files are now required for each bundle. This may change again in a follow-up release, making manifest
 files optional for simple bundles.
 
-## Changes in C++ classes
+ - TODO: makefile recipe to auto-generate `manifest.json`
 
-The term *module* was replaced with *bundle* to better align with OSGi terminology. This affects file names, class names, and function names.
+## Changes in C++ classes
 
 The top-level namespace has been changed from `us` to `cppmicroservices`. Symbols mentioned below for version 2.x are implicitly assumed to be prefixed with `us::`, whereas symbols for version 3.x are implicitly assumed to be prefixed with `cppmicroservices::`.
 
