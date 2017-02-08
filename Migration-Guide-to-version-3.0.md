@@ -1,9 +1,8 @@
-# Work in progress!
 
-This list is work in progress and does not describe the final contents of the CppMicroServices 3.0.0 release.
-
-***
-This page lists the changes in the CppMicroServices 3.0.0 library.
+This document aims at providing a guide for migrating from a 2.x release to a 3.x release.
+It is incomplete and will be updated incrementally over time. If you run into a particular
+problem that not covered here and you cannot solve easily on your own, then please enter
+an issue.
 
 ## Terminology and Conceptual Changes
 
@@ -11,23 +10,19 @@ This page lists the changes in the CppMicroServices 3.0.0 library.
 
 The term *module* was replaced with *bundle* to better align with OSGi terminology. This affects file names, class names, and function names.
 
-| 2.x | 3.0 |
-|-----|-----|
-| Module         | Bundle   |
-| ModuleContext | BundleContext   |
+| 2.x           | 3.0           |
+|---------------|---------------|
+| Module        | Bundle        |
+| ModuleContext | BundleContext |
 
-
-### Statically linked bundles
-
-...
 
 ## New features
 
 ### Project organization and infrastructure
 
- - Usage of C++11 features, requiring newer compiler versions (see the [README](../../blob/release-3.0.0/README.md))
- - Modularized source code layout for additional standard modules
- - Coverity scan
+ - Usage of C++11 features, requiring newer compiler versions (see the [README](../../blob/release-3.0/README.md))
+ - Modularized source code layout for additional standard bundles
+ - Coverity scan integration
 
 ### API additions and changes
 
@@ -35,9 +30,26 @@ The term *module* was replaced with *bundle* to better align with OSGi terminolo
  - Automatic memory management of services via shared pointers
  - The `LDAPFilter` class can now match filter strings against bundle manifest headers
  - `Bundle` and `BundleContext` are returned to clients as value types
+ - Support for framework listeners
+ - Bundle resource access without loading its shared library
  - ...
 
-## Breaking Changes
+## Removed functionality
+
+- Custom namespace configuration via CMake. Use C++11 namespace aliases instead.
+- Auto-load of modules. There are plans for similar functionality in a future minor release.
+
+## Breaking changes
+
+### Header includes
+
+The header files are now by default located in bundle specific sub-directories and
+their file name does not include the `us` prefix any more. A typical include
+statement now looks like this:
+
+  ```cpp
+  #include <cppmicroservices/BundleContext.h>
+  ```
 
 ### Mandatory manifest file
 
@@ -45,6 +57,14 @@ Manifest files are now required for each bundle. This may change again in a foll
 files optional for simple bundles.
 
  - TODO: makefile recipe to auto-generate `manifest.json`
+
+### Bundle (module) life-cycle
+
+Instead of automatically loading modules during static initialization (2.x), bundles now have an
+explicit life-cycle. They need to be installed and started.
+
+See the [Installing and Starting Bundles](http://docs.cppmicroservices.org/en/latest/doc/src/getting_started.html#installing-and-starting-bundles)
+section in the official documentation for an introduction.
 
 ## Changes in C++ classes
 
@@ -54,10 +74,10 @@ The top-level namespace has been changed from `us` to `cppmicroservices`. Symbol
 
 Typically, a global search for `us::` and replace with `cppmicroservices::` should do the trick. A namespace alias like `using us = cppmicroservices` will also work.
 
-| 2.x | 3.0 |
-|-----|-----|
-| us         | cppmicroservices   |
-| ServiceConstants | Constants   |
+| 2.x              | 3.0              |
+|------------------|------------------|
+| us               | cppmicroservices |
+| ServiceConstants | Constants        |
 
 ### 2.x ServiceConstants namespace
 
@@ -93,9 +113,15 @@ The `MakeInterfaceMap` class template now uses shared pointers:
 
 ## Changes in Macros
 
- - The `US_EXPORT_MODULE_ACTIVATOR` macro must not be used in executables any more. Use the new `US_EXPORT_EXECUTABLE_ACTIVATOR` macro instead.
+Most macros were renamed to contain the `CPPMICROSERVICES` prefix instead of `US`.
 
-## Removed functionality
-
-- Custom namespace configuration
-- Auto-load
+| 2.x                                                   | 3.0                                             |
+|-------------------------------------------------------|-------------------------------------------------|
+| US_EXPORT_MODULE_ACTIVATOR         | CPPMICROSERVICES_EXPORT_BUNDLE_ACTIVATOR  |
+| US_IMPORT_MODULE                   | CPPMICROSERVICES_IMPORT_BUNDLE |
+| US_IMPORT_MODULE_RESOURCES         | removed, use the usFunctionEmbedResources CMake function with static library file or target name as a parameter to ZIP_ARCHIVES |
+| US_LOAD_IMPORTED_MODULES_INTO_MAIN | removed, use explicit Bundle::Start() calls |
+| US_LOAD_IMPORTED_MODULES           | removed, use explicit Bundle::Start() calls |
+| US_INITIALIZE_MODULE               | CPPMICROSERVICES_INITIALIZE_BUNDLE |
+| US_INITIALIZE_EXECUTABLE           | CPPMICROSERVICES_INITIALIZE_BUNDLE |
+| US_DECLARE_SERVICE_INTERFACE       | CPPMICROSERVICES_DECLARE_SERVICE_INTERFACE (usage now optional) |
