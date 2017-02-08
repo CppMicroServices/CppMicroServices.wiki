@@ -20,7 +20,7 @@ The term *module* was replaced with *bundle* to better align with OSGi terminolo
 
 ### Project organization and infrastructure
 
- - Usage of C++11 features, requiring newer compiler versions (see the [README](../../blob/release-3.0/README.md))
+ - Usage of C++11 features, requiring newer compiler versions (see the [README](../../blob/master/README.rst))
  - Modularized source code layout for additional standard bundles
  - Coverity scan integration
 
@@ -63,7 +63,7 @@ files optional for simple bundles.
 Instead of automatically loading modules during static initialization (2.x), bundles now have an
 explicit life-cycle. They need to be installed and started.
 
-See the [Installing and Starting Bundles](http://docs.cppmicroservices.org/en/latest/doc/src/getting_started.html#installing-and-starting-bundles)
+See the [Installing and Starting Bundles](http://docs.cppmicroservices.org/en/stable/doc/src/getting_started.html#installing-and-starting-bundles)
 section in the official documentation for an introduction.
 
 ## Changes in C++ classes
