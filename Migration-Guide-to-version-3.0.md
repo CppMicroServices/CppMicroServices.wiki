@@ -20,7 +20,7 @@ The term *module* was replaced with *bundle* to better align with OSGi terminolo
 
 ### Project organization and infrastructure
 
- - Usage of C++11 features, requiring newer compiler versions (see the [README](../../blob/master/README.rst))
+ - Usage of C++11 features, requiring newer compiler versions (see the [README](../../blob/v3.0.0/README.rst))
  - Modularized source code layout for additional standard bundles
  - Coverity scan integration
 
