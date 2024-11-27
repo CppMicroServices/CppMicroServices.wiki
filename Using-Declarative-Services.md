@@ -1,1 +1,0 @@
-TODO: User Guide to using Declarative Services
